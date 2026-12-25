@@ -4,6 +4,24 @@ All notable changes to DockSec are documented in this file.
 
 ## Unreleased
 
+### Added
+
+- **MENTORS.md lists the Google Summer of Code 2027 mentor.** It adds a 2027
+  section that links the project ideas issue, and keeps the 2026 section. (#264)
+
+### Fixed
+
+- **`docksec --compose` now honours `--offline` for every service.** Per-service
+  scans ignored `--offline`, so Trivy updated its database and images missing
+  locally were pulled. Services whose image is not available locally are now
+  recorded as failed instead of being pulled. (#263)
+
+- **The default Google Gemini model is now `gemini-3.8-flash`, replacing the
+  retired `gemini-1.5-pro`.** Scans with `--provider google` and no `--model`
+  used a model Google no longer serves. DockSec also stops sending `temperature`
+  to Gemini 3 and later models, where it is deprecated, and still sends it to
+  `gemini-1.5`, `gemini-2.0` and `gemini-2.5` models. (#269)
+
 ## 2026.12.25
 
 ### Added
